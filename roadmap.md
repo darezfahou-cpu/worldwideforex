@@ -1,0 +1,21 @@
+# Roadmap
+- [x] Database, accounts, admin role for chrisfreeman551@gmail.com
+- [x] Landing page, register / login, customer area, admin area
+- [x] Support WhatsApp and email on the site
+- [x] Check everything in the running app
+- [ ] Waiting on owner: register with chrisfreeman551@gmail.com to become administrator; connect a market data provider for live prices
+- [x] Twelve Data integration; tested Basic-plan fallback
+- [ ] Live prices wait on Twelve Data business plan/display rights; live charts and live-price trades cannot be exercised on current Basic plan
+- [x] Public activity feed on home page (masked names, labelled demo)
+- [x] Demo account active, Real account shown as coming soon
+- [ ] Rotating fictional activity is on hold: owner requested no label, but invented financial activity must be clearly identified as examples. Existing display stays unchanged.
+- [x] Phone and desktop fit verified at 320, 430, 768 and 1280 pixels: public, customer and administrator pages; phone menu, trading controls and contained table scrolling.
+- [ ] Real account: isolated account ledger, positions, server-authorized execution and risk rules.
+- [ ] Independent market engine, persistent candlesticks, quotes and configurable spreads.
+- [ ] Professional Real account workspace with funding, history, margin and order controls; preserve Demo.
+- [ ] Verify Real account trading, risk, persistence, authorization and mobile/desktop layouts.
+- [x] Publishing blocker fixed: full build passes; buy/sell, simulated funding, null SL/TP edits, closing, history and screen fit exercised as a temporary customer.
+- [ ] Super Admin: inspect existing controls/data, add server-authorized administration and audit logs.
+- [ ] Super Admin: customer restrictions, documented corrections, market configuration, settings and stored-record analytics.
+- [ ] Super Admin: persisted website drafts, preview and content publication without editing code.
+- [ ] Super Admin: verify permissions, sensitive-action confirmations and saved settings end to end.
