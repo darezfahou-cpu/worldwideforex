@@ -5,6 +5,7 @@ import { CandlestickChart, LayoutDashboard, LogOut, ShieldCheck, UserRound, Wall
 import { Button } from "@/components/ui/button";
 import { Logo, SimulatedNote } from "@/components/brand";
 import { lovable } from "@/integrations/lovable-client";
+import { ensureAccount } from "@/lib/account-setup.functions";
 import { isAdminQuery, profileQuery } from "@/lib/queries";
 import { SUPPORT_EMAIL, SUPPORT_WHATSAPP, SUPPORT_WHATSAPP_URL } from "@/lib/support";
 
@@ -18,6 +19,7 @@ export const Route = createFileRoute("/_authenticated")({
     return { user };
   },
   loader: async ({ context }) => {
+    await ensureAccount();
     await Promise.all([
       context.queryClient.ensureQueryData(profileQuery(context.user.id)),
       context.queryClient.ensureQueryData(isAdminQuery(context.user.id)),
