@@ -22,6 +22,13 @@
       "when": 1797183856679,
       "tag": "0002_add_second_admin_email",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797184274725,
+      "tag": "0003_remove_second_admin_email",
+      "breakpoints": true
     }
   ]
 }
