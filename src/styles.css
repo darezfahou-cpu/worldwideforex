@@ -187,3 +187,10 @@
 @utility tnum {
   font-variant-numeric: tabular-nums;
 }
+
+/* Admin tap-to-edit: outline the wording under the pointer while edit mode is on. */
+.site-text-editing body *:not([data-site-text-ui] *):hover:not(:has(*:hover)) {
+  outline: 2px dashed var(--color-primary);
+  outline-offset: 2px;
+  cursor: text;
+}

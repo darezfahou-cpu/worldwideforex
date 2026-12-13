@@ -1,15 +1,13 @@
 import { useEffect, useState } from "react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { lovable } from "@/integrations/lovable-client";
 
 /** The signed-in user for public pages (header buttons). Protected pages get the user from the route. */
 export function useSessionUser() {
-  return useQuery({
-    queryKey: ["session-user"],
-    queryFn: async () => (await supabase.auth.getSession()).data.session?.user ?? null,
-    staleTime: Infinity,
-  });
+  const { data } = lovable.auth.useSession();
+  return { data: data?.user ?? null };
 }
 
 /** Current time in seconds, refreshed on an interval, to drive the sample price feed. */

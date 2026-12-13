@@ -4,7 +4,7 @@ import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { CandlestickChart, LayoutDashboard, LogOut, ShieldCheck, UserRound, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo, SimulatedNote } from "@/components/brand";
-import { supabase } from "@/integrations/supabase/client";
+import { lovable } from "@/integrations/lovable-client";
 import { isAdminQuery, profileQuery } from "@/lib/queries";
 import { SUPPORT_EMAIL, SUPPORT_WHATSAPP, SUPPORT_WHATSAPP_URL } from "@/lib/support";
 
@@ -12,10 +12,10 @@ import { SUPPORT_EMAIL, SUPPORT_WHATSAPP, SUPPORT_WHATSAPP_URL } from "@/lib/sup
 // so the gate runs client-side only.
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
-  beforeLoad: async () => {
-    const { data } = await supabase.auth.getUser();
-    if (!data.user) throw redirect({ to: "/auth" });
-    return { user: data.user };
+  beforeLoad: ({ context }) => {
+    const user = context.session?.user;
+    if (!user) throw redirect({ to: "/auth" });
+    return { user };
   },
   loader: async ({ context }) => {
     await Promise.all([
@@ -61,12 +61,14 @@ function Shell() {
   const { data: isAdmin } = useSuspenseQuery(isAdminQuery(user.id));
   const queryClient = useQueryClient();
   const navigate = useNavigate();
+  const router = useRouter();
 
   async function signOut() {
     await queryClient.cancelQueries();
     queryClient.clear();
-    await supabase.auth.signOut();
-    await navigate({ to: "/auth", replace: true });
+    await lovable.auth.signOut({ callbackURL: "/" });
+    await router.invalidate();
+    await navigate({ to: "/", replace: true });
   }
 
   const linkClass =

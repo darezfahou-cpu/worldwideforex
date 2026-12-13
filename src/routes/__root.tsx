@@ -1,4 +1,4 @@
-import { QueryClient, QueryClientProvider, useQueryClient } from "@tanstack/react-query";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
   Link,
@@ -15,7 +15,18 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { WebsiteProvider } from "@/components/website-provider";
 import { getWebsite } from "@/lib/website.functions";
 import { Toaster } from "@/components/ui/sonner";
-import { supabase } from "@/integrations/supabase/client";
+import { AuthSessionProvider } from "@lovable.dev/lovable-auth-js";
+import { createServerFn } from "@tanstack/react-start";
+import { lovable } from "@/integrations/lovable-client";
+import { SiteTextEditor } from "@/components/site-text-editor";
+
+const getClientSessionFn = createServerFn({ method: "GET" }).handler(async () => {
+  const { getRequest, setResponseHeader } = await import("@tanstack/react-start/server");
+  const { lovable: lovableServer } = await import("@/integrations/lovable.server");
+  setResponseHeader("Cache-Control", "private, no-store");
+  const request = getRequest();
+  return request ? lovableServer.auth.getClientSession({ request }) : null;
+});
 
 function NotFoundComponent() {
   return (
@@ -78,6 +89,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  headers: () => ({ "Cache-Control": "private, no-store" }),
+  beforeLoad: async () => ({
+    session: await getClientSessionFn().catch((error: unknown) => {
+      console.error("Failed to load the session", error);
+      return null;
+    }),
+  }),
   loader: async ({ context }) => { await context.queryClient.ensureQueryData({ queryKey: ["website"], queryFn: () => getWebsite(), staleTime: 30000 }); },
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
@@ -129,30 +147,16 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
+  const { queryClient, session } = Route.useRouteContext();
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <AuthListener />
-      <WebsiteProvider><Outlet /></WebsiteProvider>
-      <Toaster theme="dark" position="top-center" />
+      <AuthSessionProvider client={lovable.auth} session={session}>
+        <WebsiteProvider><Outlet /></WebsiteProvider>
+        <SiteTextEditor />
+        <Toaster theme="dark" position="top-center" />
+      </AuthSessionProvider>
     </QueryClientProvider>
   );
-}
-
-// The single auth subscriber: refreshes routes and cached data when the signed-in identity changes.
-function AuthListener() {
-  const router = useRouter();
-  const queryClient = useQueryClient();
-  useEffect(() => {
-    const { data } = supabase.auth.onAuthStateChange((event) => {
-      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
-      void router.invalidate();
-      if (event === "SIGNED_OUT") queryClient.setQueryData(["session-user"], null);
-      else void queryClient.invalidateQueries();
-    });
-    return () => data.subscription.unsubscribe();
-  }, [router, queryClient]);
-  return null;
 }

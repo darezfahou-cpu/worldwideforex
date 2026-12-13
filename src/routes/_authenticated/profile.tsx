@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { PageTitle, Panel } from "@/components/panel";
 import { StatusBadge } from "@/components/status-badge";
 import { supabase } from "@/integrations/supabase/client";
+import { lovable } from "@/integrations/lovable-client";
 import { accountId } from "@/lib/account";
 import { dateTime } from "@/lib/format";
 import { profileQuery } from "@/lib/queries";
@@ -23,8 +24,6 @@ function ProfilePage() {
   const { data: profile } = useQuery(profileQuery(user.id));
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
-  const [current, setCurrent] = useState("");
-  const [next, setNext] = useState("");
 
   useEffect(() => {
     if (profile) {
@@ -46,20 +45,6 @@ function ProfilePage() {
     onSuccess: () => {
       toast.success("Profile updated");
       void queryClient.invalidateQueries({ queryKey: ["profile", user.id] });
-    },
-    onError: (e: Error) => toast.error(e.message),
-  });
-
-  const changePassword = useMutation({
-    mutationFn: async () => {
-      if (next.length < 8) throw new Error("Your new password needs at least 8 characters.");
-      const { error } = await supabase.auth.updateUser({ password: next, current_password: current });
-      if (error) throw error;
-    },
-    onSuccess: () => {
-      toast.success("Password changed");
-      setCurrent("");
-      setNext("");
     },
     onError: (e: Error) => toast.error(e.message),
   });
@@ -103,26 +88,20 @@ function ProfilePage() {
           </form>
         </Panel>
 
-        <Panel title="Change password">
-          <form
-            className="space-y-4"
-            onSubmit={(e) => {
-              e.preventDefault();
-              changePassword.mutate();
+        <Panel title="Password and sign-in">
+          <p className="mb-4 text-sm text-muted-foreground">
+            Change your password, email or sign-in methods on your secure account page.
+          </p>
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => {
+              const { error } = lovable.auth.openAccount({ locale: "en" });
+              if (error) toast.error(error.message);
             }}
           >
-            <div className="space-y-1.5">
-              <Label htmlFor="current">Current password</Label>
-              <Input id="current" type="password" autoComplete="current-password" required value={current} onChange={(e) => setCurrent(e.target.value)} />
-            </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="next">New password</Label>
-              <Input id="next" type="password" autoComplete="new-password" required maxLength={72} value={next} onChange={(e) => setNext(e.target.value)} />
-            </div>
-            <Button type="submit" variant="outline" disabled={changePassword.isPending}>
-              {changePassword.isPending ? "Updating…" : "Update password"}
-            </Button>
-          </form>
+            Manage account
+          </Button>
         </Panel>
       </div>
     </>
