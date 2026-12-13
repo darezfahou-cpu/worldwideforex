@@ -106,9 +106,6 @@ export function SiteFooter() {
       </div>
       <div className="border-t">
         <div className="mx-auto max-w-6xl space-y-3 px-4 py-6 text-xs leading-relaxed text-muted-foreground sm:px-6">
-      
-         
-          </p>
           <p>© {new Date().getFullYear()} Worldwide Forex Trading Company.</p>
         </div>
       </div>
