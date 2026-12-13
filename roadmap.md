@@ -19,3 +19,7 @@
 - [ ] Super Admin: customer restrictions, documented corrections, market configuration, settings and stored-record analytics.
 - [ ] Super Admin: persisted website drafts, preview and content publication without editing code.
 - [ ] Super Admin: verify permissions, sensitive-action confirmations and saved settings end to end.
+- [x] Imported into this project; sign-in moved to Lovable accounts
+- [x] Admin tap-to-edit wording on every page, with restore
+- [ ] Existing customers from the old site: waiting on a data export from the owner
+- [ ] Twelve Data live prices: reconnect the connector in this project
