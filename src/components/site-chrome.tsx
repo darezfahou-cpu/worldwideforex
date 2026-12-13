@@ -106,10 +106,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t">
         <div className="mx-auto max-w-6xl space-y-3 px-4 py-6 text-xs leading-relaxed text-muted-foreground sm:px-6">
-          <p>
-            <span className="font-semibold text-foreground">Risk disclosure: </span>
-            Trading foreign exchange on margin carries a high level of risk and may not be suitable for
-            everyone. You can lose more than you put in. Nothing on this website is investment advice.
+      
          
           </p>
           <p>© {new Date().getFullYear()} Worldwide Forex Trading Company.</p>
