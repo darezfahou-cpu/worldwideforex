@@ -29,6 +29,13 @@
       "when": 1797184274725,
       "tag": "0003_remove_second_admin_email",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797188983670,
+      "tag": "0004_restrict_public_activity_to_safe_messages",
+      "breakpoints": true
     }
   ]
 }

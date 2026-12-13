@@ -849,6 +849,10 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_public_activity_safe: {
+        Args: { _kind: string; _message: string; _who: string }
+        Returns: boolean
+      }
       is_super_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       live_feed_active: { Args: Record<PropertyKey, never>; Returns: boolean }
       masked_name: { Args: { _uid: string }; Returns: string }
