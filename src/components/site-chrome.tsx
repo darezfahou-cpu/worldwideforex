@@ -110,12 +110,7 @@ export function SiteFooter() {
             <span className="font-semibold text-foreground">Risk disclosure: </span>
             Trading foreign exchange on margin carries a high level of risk and may not be suitable for
             everyone. You can lose more than you put in. Nothing on this website is investment advice.
-          </p>
-          <p>
-            <span className="font-semibold text-foreground">Simulation notice: </span>
-            Account balances, deposits, withdrawals, trades and market prices on this platform are simulated
-            for demonstration. No real money is held, traded or paid out, and no licence or regulatory
-            authorisation is claimed.
+         
           </p>
           <p>© {new Date().getFullYear()} Worldwide Forex Trading Company.</p>
         </div>
