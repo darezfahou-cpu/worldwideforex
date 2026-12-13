@@ -23,3 +23,5 @@
 - [x] Admin tap-to-edit wording on every page, with restore
 - [ ] Existing customers from the old site: waiting on a data export from the owner
 - [ ] Twelve Data live prices: reconnect the connector in this project
+
+- [x] Google sign-in disabled in account settings and removed from Login/Register; email entry and validation verified.
