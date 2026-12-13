@@ -1,0 +1,7 @@
+[
+ {"capability":"code","source":"zip upload","outcome":"migrate","status":"done","next_action":"none"},
+ {"capability":"schema","source":"drizzle migrations 0000-0008","outcome":"migrate","status":"done","next_action":"none"},
+ {"capability":"records","source":"old Cloud database","outcome":"migrate","status":"pending","next_action":"owner supplies table exports if existing customers must be kept"},
+ {"capability":"auth","source":"Supabase Auth","outcome":"replaced by Lovable Auth","status":"implemented","next_action":"verify sign-in on preview"},
+ {"capability":"twelve-data connector","source":"connector gateway","outcome":"preserve","status":"pending","next_action":"reconnect Twelve Data in this project; sample feed works meanwhile"}
+]

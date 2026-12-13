@@ -865,7 +865,7 @@ export type Database = {
         Args: { _amount: number; _method: string; _type: string }
         Returns: string
       }
-      reset_site_text: { Args: { _original: string }; Returns: undefined }
+      reset_site_text: { Args: { _original?: string }; Returns: undefined }
       sample_price: { Args: { _pair: string }; Returns: number }
       set_site_text: {
         Args: { _original: string; _replacement: string }

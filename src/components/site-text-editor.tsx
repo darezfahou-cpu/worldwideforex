@@ -151,7 +151,7 @@ export function SiteTextEditor() {
   });
   const restore = useMutation({
     mutationFn: async (original: string | null) => {
-      const { error } = await supabase.rpc("reset_site_text", original === null ? {} : { _original: original });
+      const { error } = await supabase.rpc("reset_site_text", original === null ? undefined : { _original: original });
       if (error) throw error;
     },
     onSuccess: (_d, original) => {
@@ -180,7 +180,7 @@ export function SiteTextEditor() {
       </div>
 
       {editMode && !editing && !listOpen && (
-        <p className="fixed inset-x-3 top-3 z-[60] mx-auto max-w-md rounded-md border bg-background/95 px-3 py-2 text-center text-xs text-muted-foreground shadow-card">
+        <p className="pointer-events-none fixed inset-x-3 bottom-[calc(9rem+env(safe-area-inset-bottom))] z-[60] mx-auto max-w-md lg:bottom-16 rounded-md border bg-background/95 px-3 py-2 text-center text-xs text-muted-foreground shadow-card">
           Tap any wording to change it. Figures, prices and records can't be edited.
         </p>
       )}
@@ -193,7 +193,10 @@ export function SiteTextEditor() {
           onChange={(value) => setEditing({ ...editing, value })}
           onCancel={() => setEditing(null)}
           onSave={() => {
-            if (!editing.value.trim()) return toast.error("The wording can't be empty");
+            if (!editing.value.trim()) {
+              toast.error("The wording can't be empty");
+              return;
+            }
             save.mutate({ original: editing.original, value: editing.value.trim() });
           }}
           onRestore={() => restore.mutate(editing.original)}
