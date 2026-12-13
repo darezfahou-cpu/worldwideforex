@@ -15,6 +15,13 @@
       "when": 1797183530288,
       "tag": "0001_site_text_reset_all_default",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797183856679,
+      "tag": "0002_add_second_admin_email",
+      "breakpoints": true
     }
   ]
 }
