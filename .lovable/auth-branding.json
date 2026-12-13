@@ -1,0 +1,16 @@
+{
+  "appName": "Worldwide Forex Trading Company",
+  "theme": {
+    "dark": {
+      "background": "#050d1c",
+      "foreground": "#f2f5f9",
+      "primary": "#e0b861",
+      "primaryForeground": "#081123",
+      "mutedForeground": "#9eacbe",
+      "border": "#24304a",
+      "ring": "#e0b861"
+    },
+    "radiusPx": 8,
+    "colorScheme": "COLOR_SCHEME_DARK"
+  }
+}
