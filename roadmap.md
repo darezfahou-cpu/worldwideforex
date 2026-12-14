@@ -25,3 +25,5 @@
 - [ ] Twelve Data live prices: reconnect the connector in this project
 
 - [x] Google sign-in disabled in account settings and removed from Login/Register; email entry and validation verified.
+- [ ] Deposit redirect after amount entry, with destination editable only by admin: waiting for owner to confirm demo destination versus real-payment purpose.
+- [ ] Administrator customer-account editing and credit/debit adjustments: waiting for owner to choose permitted fields and adjustment scope; preserve documented records and simulated labels.
