@@ -1,8 +1,9 @@
 import { z } from "zod";
 const text = z.string().max(4000);
 const image = z.string().refine(v => !v || /^https:\/\//.test(v), "Use a secure HTTPS image URL");
+const depositImagePath = z.string().regex(/^current\.(?:png|jpg|webp)$/, "Upload a supported deposit image");
 export const contentSchema = z.object({
-  brand: z.string().max(80).optional(), tagline: z.string().max(80).optional(), logo_url: image.optional(), hero_image: image.optional(), announcement: text.optional(), hero_eyebrow: text.optional(), hero_title: text.optional(), hero_text: text.optional(), cta_title: text.optional(), cta_text: text.optional(), footer_text: text.optional(), support_email: z.string().email().or(z.literal("")).optional(), support_whatsapp: z.string().regex(/^[+\d ()-]*$/).max(30).optional(),
+  brand: z.string().max(80).optional(), tagline: z.string().max(80).optional(), logo_url: image.optional(), hero_image: image.optional(), deposit_image_path: depositImagePath.optional(), announcement: text.optional(), hero_eyebrow: text.optional(), hero_title: text.optional(), hero_text: text.optional(), cta_title: text.optional(), cta_text: text.optional(), footer_text: text.optional(), support_email: z.string().email().or(z.literal("")).optional(), support_whatsapp: z.string().regex(/^[+\d ()-]*$/).max(30).optional(),
   nav_services: text.optional(), nav_markets: text.optional(), nav_why: text.optional(), nav_faq: text.optional(), services_title: text.optional(), markets_title: text.optional(), why_title: text.optional(), faq_title: text.optional(),
   services: z.array(z.object({title:text,text})).max(6).optional(), reasons: z.array(z.object({title:text,text})).max(4).optional(), insights: z.array(z.object({tag:text,title:text,text})).max(3).optional(), faqs: z.array(z.object({q:text,a:text})).max(30).optional(),
 }).strict();

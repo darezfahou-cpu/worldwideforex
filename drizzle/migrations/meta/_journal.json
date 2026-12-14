@@ -36,6 +36,13 @@
       "when": 1797188983670,
       "tag": "0004_restrict_public_activity_to_safe_messages",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797234224691,
+      "tag": "0005_protect_deposit_instruction_images",
+      "breakpoints": true
     }
   ]
 }
