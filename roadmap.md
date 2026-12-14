@@ -25,5 +25,5 @@
 - [ ] Twelve Data live prices: reconnect the connector in this project
 
 - [x] Google sign-in disabled in account settings and removed from Login/Register; email entry and validation verified.
-- [ ] Deposit redirect after amount entry, with destination editable only by admin: waiting for owner to confirm demo destination versus real-payment purpose.
-- [ ] Administrator customer-account editing and credit/debit adjustments: waiting for owner to choose permitted fields and adjustment scope; preserve documented records and simulated labels.
+- [ ] Deposit redirect after amount entry, with destination editable only by admin: owner confirmed real investment/trading deposits. Redirect is not being added to the simulated trading flow; real funding needs a legitimate authorized brokerage integration and a separate real-money ledger.
+- [x] Account-control scope confirmed as restrictions only: existing Super Admin → Customers includes suspend/activate, restrict/allow trading and restrict/allow funding with reason and confirmation. No customer data or balances changed; administrator execution not checked this turn.
