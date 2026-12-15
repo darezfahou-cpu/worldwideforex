@@ -74,6 +74,7 @@ function WalletPage() {
 
 function RequestForm({ kind, disabled, max }: { kind: Filter; disabled: boolean; max?: number }) {
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
   const [amount, setAmount] = useState("");
   const [method, setMethod] = useState(METHODS[0] ?? "");
   const [error, setError] = useState<string | null>(null);
@@ -103,6 +104,11 @@ function RequestForm({ kind, disabled, max }: { kind: Filter; disabled: boolean;
     if (!Number.isFinite(value) || value <= 0) return setError("Enter an amount greater than zero.");
     if (value > 1_000_000) return setError("The maximum per request is $1,000,000.");
     if (max !== undefined && value > max) return setError("Amount exceeds your available balance.");
+    if (isDeposit) {
+      if (Math.abs(value * 100 - Math.round(value * 100)) > 1e-8) return setError("Use at most two decimal places.");
+      void navigate({ to: "/deposit", search: { amount: value } });
+      return;
+    }
     request.mutate(value);
   }
 
@@ -140,7 +146,7 @@ function RequestForm({ kind, disabled, max }: { kind: Filter; disabled: boolean;
           </p>
         )}
         <Button type="submit" className="w-full" variant={isDeposit ? "default" : "outline"} disabled={disabled || request.isPending}>
-          {request.isPending ? "Submitting…" : isDeposit ? "Request deposit" : "Request withdrawal"}
+          {request.isPending ? "Submitting…" : isDeposit ? "Deposit" : "Request withdrawal"}
         </Button>
         <p className="text-xs leading-relaxed text-muted-foreground">
           Simulated request: no payment is taken or sent. Your balance changes only after an administrator

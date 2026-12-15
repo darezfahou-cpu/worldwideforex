@@ -30,7 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 ## Project rules
 
-- Balances, transactions and positions change only through database functions (`request_transaction`, `open_position`, `close_position`, `admin_review_transaction`, `admin_set_account_status`); the app has read-only table access apart from a customer's own name and phone. Why: customers must never be able to edit money figures.
+- Balances, transactions and positions change only through database functions (`request_transaction`, `open_position`, `close_position`, `admin_review_transaction`, `admin_set_account_status`); the app has read-only table access apart from a customer's own name, phone and country. Why: customers must never be able to edit money figures.
 - Demo signed-in pages live under `src/routes/_authenticated/` with browser queries in `src/lib/queries.ts`; keep their execution and records unchanged. Real Trading Account lives under `src/routes/_real/`, with its own client-only gate and authenticated server functions. Admin pages live under `_authenticated/admin/`; roles use `user_roles` and `has_role`.
 - Sample prices come from `samplePrice()` in `src/lib/market.ts`, which must stay identical to `public.sample_price()` in the database. Why: the database price is what a simulated trade executes at.
 - Anything showing balances, trades or prices carries a "simulated" / "sample data" label, and no page claims a licence or regulation.
@@ -46,3 +46,6 @@ use the editor.
 - Brokerage risk replay is bounded to one day per refresh, with account-row locks serializing actions; disclose that offline stop-out is current-quote based rather than continuous.
 - Sign-in uses Lovable Auth (managed accounts); never call `supabase.auth`. Profiles, demo credit and roles are created by `provision_user` from the sign-in hook in `src/integrations/auth/auth.server.ts`. Why: Lovable Auth users are not in auth.users, so the old signup trigger cannot run.
 - Tap-to-edit wording: `site_texts` stores overrides keyed by the original normalized text; `src/components/site-text-editor.tsx` applies them to the live DOM and only `has_role(admin)` can write via `set_site_text`/`reset_site_text`. Rules for what is never editable (numbers, emails, tables, inputs, `[data-no-edit]`) live in `src/lib/site-text.ts`. Why: covers every page without rewriting copy, and keeps financial figures untouchable. Mark any new figure/record area that has no digits with `data-no-edit`.
+
+- Demo Wallet deposits open `/deposit` (30-minute countdown, Super Admin image from private `deposit-instructions` bucket via signed URLs in `deposit.functions.ts`); it never creates transactions or changes balances. Why: keeps the simulation honest.
+- Registration details (name, phone, country) are validated in `src/lib/registration.ts`, held in localStorage across the hosted sign-up, then saved to the user's own profile by the `_authenticated` loader. Why: hosted sign-up pages cannot collect custom fields.

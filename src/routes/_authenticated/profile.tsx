@@ -24,11 +24,13 @@ function ProfilePage() {
   const { data: profile } = useQuery(profileQuery(user.id));
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
+  const [country, setCountry] = useState("");
 
   useEffect(() => {
     if (profile) {
       setFullName(profile.full_name);
       setPhone(profile.phone);
+      setCountry(profile.country);
     }
   }, [profile]);
 
@@ -38,7 +40,7 @@ function ProfilePage() {
       if (phone.replace(/\D/g, "").length < 7) throw new Error("Please enter a valid phone number.");
       const { error } = await supabase
         .from("profiles")
-        .update({ full_name: fullName.trim().slice(0, 100), phone: phone.trim().slice(0, 30) })
+        .update({ full_name: fullName.trim().slice(0, 100), phone: phone.trim().slice(0, 30), country: country.trim().slice(0, 80) })
         .eq("id", user.id);
       if (error) throw error;
     },
@@ -81,6 +83,10 @@ function ProfilePage() {
             <div className="space-y-1.5">
               <Label htmlFor="phone">Phone number</Label>
               <Input id="phone" type="tel" value={phone} maxLength={30} onChange={(e) => setPhone(e.target.value)} />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="country">Country</Label>
+              <Input id="country" value={country} maxLength={80} autoComplete="country-name" onChange={(e) => setCountry(e.target.value)} />
             </div>
             <Button type="submit" disabled={save.isPending}>
               {save.isPending ? "Saving…" : "Save changes"}

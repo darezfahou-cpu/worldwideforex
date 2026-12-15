@@ -7,6 +7,7 @@ import { Logo } from "@/components/brand";
 import { useSessionUser } from "@/hooks/use-platform";
 import { lovable } from "@/integrations/lovable-client";
 import { cn } from "@/lib/utils";
+import { PENDING_PROFILE_KEY, registrationSchema } from "@/lib/registration";
 
 export const Route = createFileRoute("/auth")({
   validateSearch: (s: Record<string, unknown>): { mode?: "register"; error?: string; error_description?: string } => ({
@@ -38,6 +39,9 @@ function AuthPage() {
   );
 
   const [email, setEmail] = useState("");
+  const [fullName, setFullName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [country, setCountry] = useState("");
   const [blocked, setBlocked] = useState(false);
   const base = { callbackURL: "/dashboard", errorCallbackURL: "/auth", locale: "en" };
 
@@ -69,6 +73,14 @@ function AuthPage() {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
       setError("Please enter a valid email address.");
       return;
+    }
+    if (register) {
+      const details = registrationSchema.safeParse({ full_name: fullName, phone, country });
+      if (!details.success) {
+        setError(details.error.issues[0]?.message ?? "Please complete your details.");
+        return;
+      }
+      localStorage.setItem(PENDING_PROFILE_KEY, JSON.stringify(details.data));
     }
     const opts = { ...base, loginMethod: "email" as const, loginHint: value };
     handle(register ? lovable.auth.signUp(opts) : lovable.auth.signIn(opts));
@@ -123,6 +135,22 @@ function AuthPage() {
                 </Button>
               )}
               <form onSubmit={withEmail} className="space-y-3" noValidate>
+                {register && (
+                  <>
+                    <div className="space-y-1.5">
+                      <Label htmlFor="auth-name">Full name</Label>
+                      <Input id="auth-name" autoComplete="name" value={fullName} onChange={(e) => setFullName(e.target.value)} />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label htmlFor="auth-phone">Phone number</Label>
+                      <Input id="auth-phone" type="tel" autoComplete="tel" inputMode="tel" placeholder="+1 555 123 4567" value={phone} onChange={(e) => setPhone(e.target.value)} />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label htmlFor="auth-country">Country</Label>
+                      <Input id="auth-country" autoComplete="country-name" value={country} onChange={(e) => setCountry(e.target.value)} />
+                    </div>
+                  </>
+                )}
                 <div className="space-y-1.5">
                   <Label htmlFor="auth-email">Email</Label>
                   <Input id="auth-email" type="email" autoComplete="email" inputMode="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />

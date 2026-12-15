@@ -604,6 +604,7 @@ export type Database = {
         Row: {
           account_no: number
           balance: number
+          country: string
           created_at: string
           email: string
           full_name: string
@@ -615,6 +616,7 @@ export type Database = {
         Insert: {
           account_no?: number
           balance?: number
+          country?: string
           created_at?: string
           email?: string
           full_name?: string
@@ -625,6 +627,7 @@ export type Database = {
         Update: {
           account_no?: number
           balance?: number
+          country?: string
           created_at?: string
           email?: string
           full_name?: string

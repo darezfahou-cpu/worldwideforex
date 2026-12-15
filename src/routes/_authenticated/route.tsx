@@ -7,6 +7,7 @@ import { Logo, SimulatedNote } from "@/components/brand";
 import { lovable } from "@/integrations/lovable-client";
 import { ensureAccount } from "@/lib/account-setup.functions";
 import { isAdminQuery, profileQuery } from "@/lib/queries";
+import { savePendingRegistration } from "@/lib/registration";
 import { SUPPORT_EMAIL, SUPPORT_WHATSAPP, SUPPORT_WHATSAPP_URL } from "@/lib/support";
 
 // Everything under this layout needs a signed-in customer. The session lives in the browser,
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/_authenticated")({
   },
   loader: async ({ context }) => {
     await ensureAccount();
+    await savePendingRegistration(context.user.id);
     await Promise.all([
       context.queryClient.ensureQueryData(profileQuery(context.user.id)),
       context.queryClient.ensureQueryData(isAdminQuery(context.user.id)),
