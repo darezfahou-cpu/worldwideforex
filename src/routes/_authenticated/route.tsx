@@ -3,7 +3,7 @@ import type { ErrorComponentProps } from "@tanstack/react-router";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { LayoutDashboard, LogOut, ShieldCheck, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Logo, SimulatedNote } from "@/components/brand";
+import { Logo } from "@/components/brand";
 import { lovable } from "@/integrations/lovable-client";
 import { ensureAccount } from "@/lib/account-setup.functions";
 import { isAdminQuery, profileQuery } from "@/lib/queries";
@@ -125,7 +125,6 @@ function Shell() {
             .
           </p>
         )}
-        <SimulatedNote className="mb-5" />
         <Outlet />
       </main>
 

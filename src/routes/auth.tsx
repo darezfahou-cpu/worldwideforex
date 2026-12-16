@@ -163,11 +163,6 @@ function AuthPage() {
                 {register ? "Next you choose a password or get a code by email." : "Next you enter your password or a code we email you."}
               </p>
             </div>
-            {register && (
-              <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-                Balances and trades on this platform are simulated. No real money is accepted or paid out.
-              </p>
-            )}
           </>
         )}
       </main>
