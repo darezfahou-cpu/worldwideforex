@@ -47,7 +47,7 @@ export function Logo({ compact = false }: { compact?: boolean }) {
 export function SampleDataBadge() {
   return (
     <span className="inline-flex items-center rounded-full border border-primary/40 bg-primary/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-primary">
-      Sample data — not live
+    
     </span>
   );
 }
