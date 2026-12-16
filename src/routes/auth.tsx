@@ -43,7 +43,7 @@ function AuthPage() {
   const [phone, setPhone] = useState("");
   const [country, setCountry] = useState("");
   const [blocked, setBlocked] = useState(false);
-  const base = { callbackURL: "/dashboard", errorCallbackURL: "/auth", locale: "en" };
+  const base = { callbackURL: "/real", errorCallbackURL: "/auth", locale: "en" };
 
   function handle(pending: Promise<{ error?: { message?: string } | null } | undefined | void>) {
     setError(null);
@@ -95,7 +95,7 @@ function AuthPage() {
             <h1 className="text-2xl font-semibold">You are logged in</h1>
             <p className="mt-2 text-sm text-muted-foreground">{user.email ?? user.name}</p>
             <Button asChild className="mt-6 w-full">
-              <Link to="/dashboard">Go to my dashboard</Link>
+              <Link to="/real">Go to my account</Link>
             </Button>
           </div>
         ) : (
@@ -165,7 +165,7 @@ function AuthPage() {
             </div>
             {register && (
               <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-                New accounts receive a simulated demo balance. It is not real money.
+                Balances and trades on this platform are simulated. No real money is accepted or paid out.
               </p>
             )}
           </>

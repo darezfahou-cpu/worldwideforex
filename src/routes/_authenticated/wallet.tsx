@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { redirect, createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -17,6 +17,8 @@ import { cn } from "@/lib/utils";
 type Filter = "deposit" | "withdrawal";
 
 export const Route = createFileRoute("/_authenticated/wallet")({
+  // Demo pages are retired: the site offers the Professional account only.
+  beforeLoad: () => { throw redirect({ to: "/real", replace: true }); },
   validateSearch: (s: Record<string, unknown>): { type?: Filter } =>
     s["type"] === "deposit" || s["type"] === "withdrawal" ? { type: s["type"] } : {},
   head: () => ({ meta: [{ title: "Wallet — Worldwide Forex Trading Company" }] }),

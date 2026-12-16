@@ -1,7 +1,7 @@
 import { createFileRoute, Link, Outlet, redirect, useNavigate, useRouter } from "@tanstack/react-router";
 import type { ErrorComponentProps } from "@tanstack/react-router";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
-import { CandlestickChart, LayoutDashboard, LogOut, ShieldCheck, UserRound, Wallet } from "lucide-react";
+import { LayoutDashboard, LogOut, ShieldCheck, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo, SimulatedNote } from "@/components/brand";
 import { lovable } from "@/integrations/lovable-client";
@@ -52,10 +52,7 @@ function ShellError({ error, reset }: ErrorComponentProps) {
 }
 
 const links = [
-  { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { to: "/wallet", label: "Wallet", icon: Wallet },
-  { to: "/trade", label: "Trade", icon: CandlestickChart },
-  { to: "/real", label: "Professional", mobileLabel: "Pro", icon: Wallet },
+  { to: "/real", label: "Professional", mobileLabel: "Pro", icon: LayoutDashboard },
   { to: "/profile", label: "Profile", icon: UserRound },
 ] as const;
 
@@ -128,25 +125,11 @@ function Shell() {
             .
           </p>
         )}
-        <div className="mb-4 grid gap-3 sm:grid-cols-2">
-          <div className="rounded-lg border border-primary/50 bg-primary/10 px-4 py-3">
-            <p className="text-sm font-semibold text-primary">Demo account · Active</p>
-            <p className="mt-1 text-xs text-muted-foreground">Practise with simulated funds. Your dashboard, wallet and trades use this account.</p>
-          </div>
-          <Link
-            to="/real"
-            aria-label="Open Professional Trading Account"
-            className="rounded-lg border bg-card px-4 py-3 transition-colors hover:border-primary/50 hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <p className="text-sm font-semibold">Professional Trading Account · Simulated</p>
-            <p className="mt-1 text-xs text-muted-foreground">Independent virtual balance, positions and transaction history. No real money is accepted.</p>
-          </Link>
-        </div>
         <SimulatedNote className="mb-5" />
         <Outlet />
       </main>
 
-      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden" aria-label="Account">
+      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 border-t bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden" aria-label="Account">
         {links.map((l) => (
           <Link
             key={l.to}

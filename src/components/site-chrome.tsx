@@ -26,7 +26,7 @@ export function SiteHeader() {
         <div className="hidden items-center gap-2 sm:flex">
           {user ? (
             <Button asChild size="sm">
-              <Link to="/dashboard">My dashboard</Link>
+              <Link to="/real">My account</Link>
             </Button>
           ) : (
             <>
@@ -48,7 +48,7 @@ export function SiteHeader() {
       {menuOpen && (
         <nav id="mobile-site-menu" aria-label="Mobile main" className="space-y-3 border-t px-4 py-4 sm:hidden">
           <div className="grid grid-cols-2 gap-2">
-            {user ? <Button asChild className="col-span-2 min-h-11"><Link to="/dashboard" onClick={() => setMenuOpen(false)}>My dashboard</Link></Button> : <>
+            {user ? <Button asChild className="col-span-2 min-h-11"><Link to="/real" onClick={() => setMenuOpen(false)}>My account</Link></Button> : <>
               <Button asChild variant="outline" className="min-h-11"><Link to="/auth" onClick={() => setMenuOpen(false)}>Login</Link></Button>
               <Button asChild className="min-h-11"><Link to="/auth" search={{ mode: "register" }} onClick={() => setMenuOpen(false)}>Get Started</Link></Button>
             </>}

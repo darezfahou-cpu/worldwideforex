@@ -6,7 +6,7 @@ import { isAdminQuery } from "@/lib/queries";
 export const Route = createFileRoute("/_authenticated/admin")({
   beforeLoad: async ({ context }) => {
     const isAdmin = await context.queryClient.fetchQuery(isAdminQuery(context.user.id));
-    if (!isAdmin) throw redirect({ to: "/dashboard" });
+    if (!isAdmin) throw redirect({ to: "/real" });
   },
   component: AdminLayout,
 });

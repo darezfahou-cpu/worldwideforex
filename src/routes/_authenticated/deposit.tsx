@@ -62,8 +62,8 @@ function DepositInstructionsPage() {
   if (amount === undefined) {
     return (
       <Panel title="Deposit amount required">
-        <p className="text-sm text-muted-foreground">Enter a valid amount in your Wallet before opening deposit instructions.</p>
-        <Button asChild className="mt-4"><Link to="/wallet">Return to Wallet</Link></Button>
+        <p className="text-sm text-muted-foreground">Enter a valid amount under Funding before opening deposit instructions.</p>
+        <Button asChild className="mt-4"><Link to="/real" search={{ tab: "funding" }}>Return to funding</Link></Button>
       </Panel>
     );
   }
@@ -88,7 +88,7 @@ function DepositInstructionsPage() {
 
         {expired && (
           <p role="alert" className="mt-4 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive">
-            This 30-minute demonstration session has expired. Return to Wallet to start again.
+            This 30-minute demonstration session has expired. Return to funding to start again.
           </p>
         )}
 
@@ -114,7 +114,7 @@ function DepositInstructionsPage() {
         <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
           The countdown is for this demonstration only. It does not reserve a payment, change your balance or create a transaction.
         </p>
-        <Button asChild variant="outline" className="mt-5 w-full"><Link to="/wallet">Return to Wallet</Link></Button>
+        <Button asChild variant="outline" className="mt-5 w-full"><Link to="/real" search={{ tab: "funding" }}>Return to funding</Link></Button>
       </Panel>
     </div>
   );

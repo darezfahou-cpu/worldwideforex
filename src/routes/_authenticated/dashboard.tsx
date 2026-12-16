@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { redirect, createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Button } from "@/components/ui/button";
@@ -15,6 +15,8 @@ import { positionsQuery, profileQuery, transactionsQuery } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
+  // Demo pages are retired: the site offers the Professional account only.
+  beforeLoad: () => { throw redirect({ to: "/real", replace: true }); },
   head: () => ({ meta: [{ title: "Dashboard — Worldwide Forex Trading Company" }] }),
   component: Dashboard,
 });

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { redirect, createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { toast } from "sonner";
@@ -20,6 +20,8 @@ import { positionsQuery, profileQuery, transactionsQuery } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/trade")({
+  // Demo pages are retired: the site offers the Professional account only.
+  beforeLoad: () => { throw redirect({ to: "/real", replace: true }); },
   head: () => ({ meta: [{ title: "Trade — Worldwide Forex Trading Company" }] }),
   component: TradePage,
 });
