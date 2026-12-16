@@ -39,17 +39,7 @@ export function Logo({ compact = false }: { compact?: boolean }) {
   );
 }
 
-export function SimulatedNote({ children, className }: { children?: React.ReactNode; className?: string }) {
-  return (
-    <p
-      className={cn(
-        "rounded-md border border-primary/30 bg-primary/10 px-3 py-2 text-xs leading-relaxed text-foreground",
-        className,
-      )}
-    >
-      <span className="font-semibold text-primary">Simulated account. </span>
-      {children ??
-        "Balances, transactions and trades shown here are for demonstration only and are not real money or investment returns."}
+
     </p>
   );
 }
